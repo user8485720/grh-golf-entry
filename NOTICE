@@ -1,0 +1,33 @@
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (compact edition)
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+src/Lib/General/LinearAlgebra/Base.lean restates about twenty lemma statements on matrices from Mathlib
+(copyright the Mathlib authors, Apache License, Version 2.0) for classical decidability.
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+
+Modifications, November 2026 (user8485720): src/Main.lean and the files under src/Lib and src/New
+were laid out again for the Shortest Riemann Hypothesis Proof challenge
+(https://github.com/open-challenges/shortest-riemann-hypothesis-proof). Comments were removed. Apart
+from that, only whitespace, `;` separators, parentheses, `{ }` blocks (some in place of `·` blocks),
+`λ` in place of `fun`, and `(x : _)` in place of a bare binder `x` of a structure field were
+changed; no statement, definition, name or proof step was added or removed. Each modified file says
+so in its first line. src/Statements.lean is unchanged.
+
+The scripts under tools/ are new. tools/leaderboard_count.py is adapted from scripts/count_lines.py,
+and the patterns in tools/ci_text_checks.py are taken from scripts/flags.py, of that challenge
+(Copyright 2026 the Open Challenge List contributors, Apache License, Version 2.0).

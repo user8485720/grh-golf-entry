@@ -1,0 +1,2 @@
+-- Modified from lsernau/grh-lean, compact edition (commit 72fead10), Apache-2.0: comments removed, and only whitespace, `;`, `( )`, `{ }` blocks, `λ` for `fun` and `(x : _)` binders were changed. See NOTICE.
+import Lib.Weil.Unramified.SphericalHecke lemma eval_heckePoly{E n}[Field E][NumberField E][Fintype n](w:FinPlace E)t{x}(h:x≠0):(heckePoly w.q (Fintype.card n) t).eval x=x^Fintype.card n*heckePolyEval n w t x⁻¹:=by erw[Polynomial.eval_finsetSum,Finset.mul_sum];congr!;simp_all[pow_sub₀];ring

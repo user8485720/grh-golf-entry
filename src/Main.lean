@@ -1,0 +1,3 @@
+-- Modified from lsernau/grh-lean, compact edition (commit 72fead10), Apache-2.0: only whitespace changed and `λ` written for `fun`. See NOTICE.
+-- The proof is Levent Alpöge's, with Claude.
+import New.Main theorem riemannHypothesis:RiemannHypothesis:=New.zeta_zeros_on_line New.grh theorem riemannZeta_eq_zero_re:RiemannZetaZerosOnLine:=riemannHypothesis theorem LFunction_ne_zero_of_half_lt_re:DirichletLNonvanishingRightOfHalf:=New.grh theorem LFunction_eq_zero_re:DirichletLZerosOnLine:=New.zeros_on_line New.grh theorem LFunction_eq_zero_re_of_isPrimitive:PrimitiveDirichletLZerosOnLine:=λN _ χ _↦LFunction_eq_zero_re N χ

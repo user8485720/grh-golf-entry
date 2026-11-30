@@ -1,0 +1,2 @@
+-- Modified from lsernau/grh-lean, compact edition (commit 72fead10), Apache-2.0: comments removed, and only whitespace, `;`, `( )`, `{ }` blocks, `λ` for `fun` and `(x : _)` binders were changed. See NOTICE.
+import Lib.ClassField.HeckeL.AutCharLFunction noncomputable def AutChar.frobValue{E:Type}[Field E][CMType E][WeilData E](a:AutChar E)n[Fintype n]w:=(a.spaceChar (Fintype.card n)).atUnif w*√w.q^Fintype.card n
