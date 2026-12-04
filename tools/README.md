@@ -38,3 +38,19 @@ changes the binder kind of a parameter named `a`.
 | `StatementProbe.lean` | On a built tree: the five theorems have exactly their statement types and only the permitted axioms. |
 | `JudgeReplay.lean` | The judge's checks on a built tree: imports Lean, Mathlib and `Statements` only, replays every constant of the entry through the kernel, then checks the five theorems' types and axioms. It reads the constants from the build's `.olean` files, where the challenge's judge reads a text export. |
 | `ConstHashes.lean` | One line per constant of a built tree with hashes of its type and value, to compare two builds. |
+
+## Renaming (work in progress)
+
+Not used for the entry in `src/` yet; see [`RENAMING.md`](RENAMING.md) for what it does, what the
+dry runs measured and the traps they found.
+
+| Script | What it does |
+|---|---|
+| `round_names.sh` | Runs the whole renaming round on a built tree, then builds the result. |
+| `rename_consts.py` | Gives constants short names at every reference Lean recorded (`.ilean` files); optionally namespaces (`--parents`) and aliases for Mathlib theorems (`--aliases`). |
+| `ConstKinds.lean`, `NameKinds.lean` | What each constant is (field, instance, structure, `elab_as_elim`, ...). |
+| `NsCmds.lean` | Where `namespace`, `end`, `open` and `export` name namespaces, and which ones. |
+| `measure_refs.py` | How many characters references to the entry's and Mathlib's constants take. |
+| `rename_check.py` | That a renamed tree differs from the original in names only. |
+| `names_table.py` | The table of new names and the names they replace. |
+| `code_chars.txt` | The 92 letters new names are made of. |
