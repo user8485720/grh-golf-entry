@@ -1,7 +1,9 @@
 # Tools
 
-The scripts that laid out `src/` and checked it. None of them is needed to build or judge the
-entry; they are here so that the layout can be checked and redone. They run with Python 3.10+ and
+The scripts that made the November layout of the compact edition, a first version of the renamer,
+and the checks run on `src/`. The scripts that gave `src/` its present names and merged its files
+are not included; `maps/` records what they did. None of these scripts is needed to build or judge
+the entry. They run with Python 3.10+ and
 the Lean v4.35.0 toolchain, with Mathlib `56a00585` built (its `.lake/packages` folder is the
 `--packages` argument below). Nothing in `src/` imports them, so they are neither counted nor built.
 
@@ -34,15 +36,16 @@ changes the binder kind of a parameter named `a`.
 | `leaderboard_count.py SRC` | The score, as the challenge's `scripts/count_lines.py` computes it (adapted from that file; its comment lexer is the same code), with a few more statistics. |
 | `ci_text_checks.py SRC` | What the challenge's verifier does before building: the counter's refusals, the patterns of `scripts/flags.py`, and the list of trusted modules. `--strip-to DIR` writes the comment-blanked text that is built; `--lists-to DIR` writes `modules.txt` and `imports.txt`. |
 | `text_identity_check.py A B` | That B is A's text apart from whitespace, comments, `;`, parentheses, `:_` and `λ` for `fun`. |
-| `build_direct.py` | Builds a tree module by module into its own folder, with Lake's own per-module `lean` command and options (read from a Lake build of the same project). |
+| `build_direct.py` | Builds a tree module by module into its own folder, with Lake's own per-module `lean` command and options (read from a Lake build of the compact edition; the merged files, which that build does not have, are added to its module table). |
 | `StatementProbe.lean` | On a built tree: the five theorems have exactly their statement types and only the permitted axioms. |
 | `JudgeReplay.lean` | The judge's checks on a built tree: imports Lean, Mathlib and `Statements` only, replays every constant of the entry through the kernel, then checks the five theorems' types and axioms. It reads the constants from the build's `.olean` files, where the challenge's judge reads a text export. |
 | `ConstHashes.lean` | One line per constant of a built tree with hashes of its type and value, to compare two builds. |
 
-## Renaming (work in progress)
+## Renaming, first version
 
-Not used for the entry in `src/` yet; see [`RENAMING.md`](RENAMING.md) for what it does, what the
-dry runs measured and the traps they found.
+The first version of the renamer, tried on part of the entry; the names in `src/` were made by a
+later version that started from it. See [`RENAMING.md`](RENAMING.md) for what it does, what its dry
+runs measured and the traps they found.
 
 | Script | What it does |
 |---|---|

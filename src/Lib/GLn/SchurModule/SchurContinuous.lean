@@ -1,2 +1,0 @@
--- Modified from lsernau/grh-lean, compact edition (commit 72fead10), Apache-2.0: comments removed, and only whitespace, `;`, `( )`, `{ }` blocks, `λ` for `fun` and `(x : _)` binders were changed. See NOTICE.
-import Lib.GLn.Branching.Branching @[fun_prop]lemma continuous_schur{Φ n κ R}[Fintype Φ][∀τ,Fintype (n τ)][CommRing R][TopologicalSpace R][IsTopologicalRing R]:Continuous (@schur Φ R _ _ n n _ _ κ):=.congr (by simp[Matrix.map,MvPolynomial.eval_eq];fun_prop) λg↦funext (PolyRep.genericMatrixAt_map_evalMat g)▸(schur_map .refl ..).symm

@@ -1,0 +1,90 @@
+-- Modified from lsernau/grh-lean, compact edition (commit 72fead10), Apache-2.0: comments removed, identifiers renamed, modules merged, and layout/whitespace compacted. See NOTICE.
+import d2 import o6 noncomputable section section variable{E:Type}[Field E][Ὕ E]{n:Type}[Fintype n](𝔑){W}[AddCommGroup.{0} W][Module ℂ W](ξ:Representation ℂ (GL n E) W)abbrev Äá:=ξ.coindV 𝓅⊓.pi {x|¬ÁΕ x 1} ⊥⊓ã (rightRegular ..) (ŀ n 𝔑)open Set Submodule attribute[local simp]ÁĈ subset_def ÅÙ Àň mul_assoc def Äá.rep:=Representation.subrepresentation ((rightRegular ..).asAlgebraHom.comp (ÀĮ n ℂ 𝔑).val).toMonoidHom (Äá 𝔑 ξ) λa φ h↦⟨(comap ((rightRegular ..).asAlgebraHom.toLinearMap.flip φ) (_⊓_)).span_le.2 (by simp_all[↓image_subset_iff,Çϲ 1,ÁÞ]) a.2.1,a.2.2 h.2⟩open _root_.Quotient lemma Íŝ{𝔑}[Module.Finite ℂ W](ἀ:Äϋ n 𝔑)a w:Module.Finite ℂ (Äá 𝔑 ξ)∧(À𝔊 False a w).support.Finite∧(Çr a→(∀y,y.1.charpoly.Separable→(ξ y⁻¹).trace ℂ _=∑i,w y.1.charpoly i)→(Äá.rep 𝔑 ξ a).trace ℂ _=∑ᶠc,À𝔊 False a w c):=by let I:={c:Á𝔯 𝓅.range (ŀ n 𝔑)//ÁΕ c.out 1};cases@nonempty_fintype I ((Ë𝕺 (ÃĚ ἀ.1)).subset λc↦(⟨_,⟨_,·⟩,c.out_eq⟩));choose c γ e using(by simpa[←inv_mul_eq_iff_eq_mul,-MonoidHom.coe_range]using Â𝒦 𝓅 (ŀ n 𝔑) out_eq);have D g:=(by simpa using Çϲ (x:=(𝓅 (γ g))⁻¹*g) (ℓ:=1) (γ g) (inv_mem (e g).1));have i{c}{d:I}:=È𝓳 (c:=c) out_eq λ_↦(ἀ.2 d.2 · (by simp));refine .imp_right (⟨finite_of_finite_preimage (f:=λ((c:I),y,μ)↦⟦(c.1.out,y⁻¹,μ)⟧) ?A ?S,λr ἁ↦.trans · ?_⟩) (Ìi (·.1.out) 1 _ (range_subtype _) 1 (s:=1) (λ(j:I)g↦ite (j=c g) {γ g} ∅) (λj g y↦?_) (by simp+contextual[apply_ite,Subtype.coe_eq_iff,D]) (by tauto) rfl);exact(finite_iUnion λc:I↦(((ÂὮ a).hasFiniteSupport.preimage (f:=(⟦c.1.out⁻¹*𝓅 · *c.1.out⟧)) λy _ z _ h↦Æń.1 (i _ (by simpa using 𝕮.1 h)).2).prod ÄĖ).image (c,·)).subset (by simp;tauto);use Ëÿ λ⟨q,y,μ⟩↦q.inductionOn λx H↦⟨(⟨_,by simp_all⟩,(_*_)⁻¹,μ),sound ⟨(γ x)⁻¹,Àώ (𝕮.2 (e x)).symm rfl⟩⟩;rw[←indicator_eq_self.2 ?S,←finsum_mem_def,Íℹ,finsum_curry₃ _ ?A];simp[(_:I).2,←Finset.mul_sum];congr! 3;simpa[or_iff_not_imp_right]using ἁ _∘@r _⁻¹ _;useλp q h↦(Èᾧ h).rec λg h↦(by grind[i g (by simpa using QuotientGroup.eq.1 congr($h.1).symm),inv_inj,one_smul]);rw[←mul_mem_cancel_left (e g)];simp[mem_ite];use by simp_all,λH↦by grind[i ((γ g)⁻¹*y) (by simpa),inv_mul_eq_one] end section variable{a}{ι:Type}[Fintype ι]lemma Ê𝓪{r:Fin a→ℂ}{g:GL (Fin a) ℂ}(h:∀i,g.1.charpoly.IsRoot (r i))d(k:_→ℤ):(Matrix.of λi j↦r i^(d+k j)).det=Finset.univ.prod r^d*(Matrix.of (r · ^k ·)).det:=by simpa[←Finset.prod_zpow,zpow_add₀ (spectrum.ne_zero_of_mem_of_unit (Matrix.mem_spectrum_of_isRoot_charpoly (h _)))]using! Êᾐ ..lemma Ï𝕩 κ e{g:ι→GL (Fin a) ℂ}{x:ι→Fin a↪ℂ}(hg:∀v i,(g v).1.charpoly.IsRoot (x v i)):(weylRep κ e g).trace*∏v,(Matrix.vandermonde (x v)).det=∏v,Matrix.det (.of λi j:Fin a↦x v i^(e v+↑(ϊ (Đ (Fin a)) κ (v,j.rev)+j))):=by choose h ἀ using(Æ𝔀<|hg ·);rw[←mul_inv_cancel_right g h,Ğ,Çw,←map_mul];simpa[weylRep,←(ἀ _).eq,mul_assoc,Units.smul_def,Ê𝓪 (hg _)]using .inl (Í𝖙 1 _) end
+seal Finset.univ Finset.sum Finset.prod section open NumberField Matrix Polynomial Submodule Set Subgroup Valued Fin Finset Fintype LinearMap variable{E}[Field E][NumberField E][IsCMField E]{a 𝔑 W}[AddCommGroup.{0} W][Module ℂ W]structure Ê𝒿 𝔑(π:Representation ℂ (GL (Fin a) (Ç E)) W)(v:W)(w₀ w₁:Âὄ E){J}χ where(places:w₀≠w₁.1∧𝔑∉(star w₀.1).1∧𝔑∈w₁.1.1∧𝔑∉(star w₁.1).1)(level₀:(ŀ (Fin a) 𝔑).comap (ὶ w₀)≤J∧J≤ş _ _)(isCuspidalType:Ço J χ)(level₁:(ŀ (Fin a) 𝔑).comap (ὶ w₁)≤ô)(ne_zero:v≠0)(mem_levelSpace:v∈ã (π.comp (ὶ _)) J χ)fixed:v∈ã (π.comp (ὶ w₁)) (ş ..)lemma Ìć(π:Representation ℂ _ W){w J z}(c:J≤ş ..)(χ:J→*ℂ)(ἁ:∀g,ὶ w g∈ŀ (Fin a) 𝔑→∃h,χ ⟨g,h⟩=1)(ἂ:𝔑∉(star w.1).1)t(ἀ:∀g,Commute g z)(o:z*ὶ w t∈ÁÞ E _):let r(j:J):=ὶ w j*(z*ὶ w t);∃b:ÀĮ _ ℂ 𝔑,b.1∈spanOn ℂ (Set.range r)∧b.1∈Äü (ŀ _ 𝔑) (ὶ w) J χ∧∀{x}T y,(∀j,T (π (ὶ w (↑j*t)) x)=χ j•y)→(T*π z⁻¹) (π.asAlgebraHom b x)=y:=by intro r;simp_rw[Subtype.exists,bex_def];have n j:χ j≠0:=(χ.toHomUnits j).ne_zero;let L:OpenSubgroup (type_of%t):=⟨_,Ìὴ (by bound:𝔑≠0)⟩;let U:=(L⊓L.comap (MulAut.conj t⁻¹) (Êὃ _)).subgroupOf J;have:=U.fintypeOfIndexNeZero ((Ê𝓯 _).relIndex_ne_zero (L⊓_).2∘Æd c);let f j:=(χ j*this.card)⁻¹;refine⟨∑q:_⧸U,f q.out•.single (r q.out) 1,(λH↦.symm ⟨H,Íⅇ ἂ H.1 (λ | _, ⟨j,rfl⟩=>⟨mul_mem ⟨by simp,(Çé.2 (c j.2)).ÀĠ⟩ o,by simp_all[r]⟩) λ_ _ _ _ _ x l↦((ἁ _ l.2).2▸H.2.1 x _:)⟩) ⟨ÁĤ _ _ (by aesop(add simp spanOn)),λ_ _ _ π _ h↦?_,by simp_all[f,r,←smul_assoc,(ἀ _).left_comm]⟩⟩;simpa[r,ᾤ]using ÉὟ (χ':=χ.domRestrict ⊤) (π:=π.comp (.domRestrict ..)) (toFinite _) (λ_ k↦by simp[f,(ἁ k k.2.1).2]) (by simp[*,field]) (Ã𝒾 (λk:U↦by simpa using h ⟨_,k.2.2⟩) λ_↦(ἀ _).map π)lemma Ïϲ{Ἕ ἂ J χ π}{φ:W}(Ἂ:φ∈ã π (ŀ (Fin a) 𝔑)):Ê𝒿 𝔑 π φ _ ἂ χ→∀{c:ÀĮ _ ℂ 𝔑},c.1∈spanOn ℂ (Áⅉ E _⊓(Àῲ ἂ).ker).carrier→π.asAlgebraHom c φ=φ→∃b,∀m,π.asAlgebraHom ((b*c)^m).1 φ≠0∧let f:=(b*c)^(m+1);Çr f∧↑f∈Äü (ŀ _ 𝔑) (ὶ Ἕ) J χ:=λ⟨⟨h,Ἓ,ἠ,ἀ⟩,⟨Ἆ,Ἅ⟩,_,M,ἕ,Ἃ,Ἐ⟩c Ἇ ἑ↦by let ρ:=Rep.of (Í𝔤 (π.comp (ὶ ἂ)));have⟨t,ἁ,I⟩:=Æ𝔧 ρ (Àὑ _);have⟨N,n,ἔ⟩:=ÁὨ (ὶ _ (ð t)).2.uncurry;have⟨ἆ,Ἔ,ἄ⟩:=Ìć π Ἅ χ (λg Ἀ↦⟨Ἆ Ἀ,smul_left_injective _ ἕ ((Ἃ _).symm.trans (Ἂ ⟨_,Ἀ⟩))⟩) Ἓ 1 .one_right (by simp);obtain⟨ἇ,Ἄ,ἅ⟩:=Ìć π (z:=(.scalar _ (Ĝ (.mk0 N (mod_cast n))))⁻¹) (sep_subset ..) 1 (by simpa) ἀ _ (by simp[Ã𝖖]) ⟨mul_mem ⟨N*N,by simpa,1,ⅇ (by simp[smul_one_eq_diagonal,-map_natCast])⟩ (by simp),by simpa[←nsmul_eq_mul']using! ἔ⟩;have o:=spanOn.mul Ἔ Ἇ (forall_mem_range.2 λ_ _↦Subgroup.mul_mem _ (by simp[Àῲ,Äᾦ _ h.symm (by grind[star_star])]));have C:Commute (ἆ*c) _:=Subtype.ext (Commute.span_left (Set.forall_mem_image.2 λ_ h↦.span_right (by simp(maxDischargeDepth:=3)[ÍĶ h,Ã𝖖]) _ Ἄ) _ o);have d:=spanOn.mul (D'':={g|∃s,StrictMono (v<|s · |>.1)∧∃k l:ô,Àῲ _ g=k.1*ð s*l.1}) Ἄ o (λ | _, ⟨j,rfl⟩,g,p=>⟨(.mk0 N (mod_cast n)*t ·),by simpa[StrictMono,zero_lt_iff,n],j,1,by simp[↓map_mul,↓ÎF,↓MonoidHom.mem_ker.1 p.2,Àῲ,ὼ,Equiv.symm,Units.ext_iff,Matrix.map_natCast,map_zero]⟩);use ἇ*ἆ,mul_assoc ἇ ..▸λm↦⟨(?_:_∈(ã (π.comp (ὶ ἂ)) ô).carrier\{0}).2,λy x ἓ↦?_,λ_ _ _ _ _ h↦?_⟩;induction' m with m ἃ;simpa[*]using(Ἐ ⟨·,·.1⟩);simpa[pow_succ',((C.mul_right rfl).pow_right _).right_comm,ἑ,-SubmonoidClass.coe_pow,-ÂϮ,by simpa using ἄ.2 1 φ (by simpa using Ἃ)]using(Submodule.subtype _∘ₗῩ ρ.ρ ô).exists_extend.elim λT e↦⟨ἅ.1 ((_:ÀĮ ..).2.2 Ἂ),ne_zero_of_map ((ἅ.2 T _ λj↦by simpa using! congr($e (ρ (j*_) ⟨_,_⟩))).trans_ne (mt ((injective_iff_map_eq_zero _).1 I ⟨⟨_,.mono (ÃR ..).mem_nhds_one (by simpa using! ἃ.1)⟩,(Subtype.ext<|ἃ.1 ·)⟩∘Subtype.ext∘Submodule.coe_eq_zero.1) (ἃ.2 congr($(·)))))⟩;obtain⟨g,⟨t,ἁ,k,l,h⟩,e⟩:=spanOn.Ë𝔙 (m.rec (by simpa) λ_↦(spanOn.mul · d (by exactλ_⟨t,ἁ,k,l,h⟩_⟨s,Ἁ,Ἑ,Ἒ,_⟩↦(Æ𝓮 Ἁ.monotone (l*Ἑ).2).elim λx⟨ἒ,H⟩↦⟨t*s,by simpa using! ἁ.mul Ἁ,k*⟨_,Æ𝔊 ἁ.monotone ἒ⟩,⟨_,H⟩*Ἒ,by simp[*,mul_assoc]⟩)):_^(m+1)∈_) ἓ;choose c _ d ἐ e using ÉΖ ἁ 1 (by simp) continuous_id (⟨·,rfl⟩) (Set.mul_mem_mul (Set.mul_mem_mul k.2 rfl) (mul_mem l.2 (M (ÉĽ ἀ (QuotientGroup.eq.1 e)).1)));erw[←separable_map (algebraMap _ (ē ἂ.1)),←charpoly_map,←charpoly_transpose,←charpoly_units_conj' (_*c),show _*(Àῲ _ (𝓅 y⁻¹)).1*_=_ by simpa[mul_assoc,h]using congr($e.1),charpoly_diagonal,separable_prod_X_sub_C_iff];exact .of_comp (f:=v) (.subst (by simpa[funext_iff]using Âℭ ἐ) ἁ.injective);erw[Âᾯ,←C,ñ,ñ,Ğ];use ἄ.1 ((c*_).2.2 h)attribute[-simp]univ_val_map
+lemma Ïſ{E}[Field E][Ã E]{a ἂ}[À𝓔 ἂ E](ἇ:Odd a)(i:QuadField ἂ→+*E)ἀ(κ:Weight E):∃(ξ:Representation ℂ (GL (Fin a) E) _)(μ N:ℕ)(A:_→ℤ),A ἀ=μ∧(∀y,(stdSpace E _).weightRep κ.1 κ.2 (Åŕ y)=ξ y.1)∧(∀x:(QuadField ἂ)ˣ,ξ (.scalar _ (star (x.map i)))=(∏s,s x^(-A s))•1)∧∀σ,σ.comp i=ἀ→∀z∈Àŏ κ a σ,0≤z+μ∧∀[Ψ:Ὕ E]{𝔑 Ἄ ἄ J χ φ}{θ:ÂĆ 𝔑→ℕ→ℂ},Ψ.Φ v₀=σ→(∀v≠v₀,(Ψ.Φ v).comp i≠(Ψ.Φ v₀).comp i)→Äϋ (Fin a) 𝔑→Ê𝒿 𝔑 (rightRegular ..) φ Ἄ ἄ (J:=J) χ→φ∈Äá 𝔑 ξ→(∀w j,(rightRegular ..).asAlgebraHom (Åų _ ℂ w.1 j) φ=θ w j•φ)→Í𝕴 a N.succ θ (z+μ).toNat:=have:=NeZero.of_pos ἇ.pos
+  have Ἃ:=
+    eq_univ_of_card {star ἀ,ἀ} (by simp[NumberField.Embeddings.card,QuadField.ÅŒ])
+  let p:=(.comp · i=ἀ)
+  have ἁ σ:(∀x,σ (i x)=ite (p σ) (ἀ x) (star ἀ x))∧(p (star σ)↔¬p σ):=show _∧
+    (star (σ.comp _)=_↔_)by grind[Finset.mem_univ (σ.comp i),RingHom.comp_apply,star_star]
+  let θ:=MonoidHom.mk' (λ(z:GL (Fin a) E)σ↦ite (p σ) (z.map σ)
+    (transposeGL (z⁻¹.map (star σ)))) (by simp+contextual[funext_iff,apply_ite,Units.ext_iff])
+  let u σ(j:Fin a):=κ.2 (.mk σ)+(ϊ (Đ (Fin a)) κ.1 (.mk σ,j.rev)+j)
+  let k σ j:=ite (σ=Φ (.mk σ)) (a-1-u σ j.rev) (u σ j)
+  (Finite.exists_le (Int.natAbs∘k.uncurry)).elim λm ἃ↦by
+  choose l ἃ usingλσ j↦CanLift.prf (β:=ℕ) (m+k σ j) (by grind[ἃ (σ,j)])
+  let q σ:=ite (p σ) (Èĳ (l σ)) ((-.X 0)^m)
+  have Ἂ{R}[CommRing R](r:Fin a→R):@Áᾡ a _ _ (Finset.univ.1.map r) (.X 0)=
+    -Finset.univ.prod r:=by simp[*,Áᾡ,coeff_zero_eq_eval_zero,eval_prod,prod_neg]
+  let ξ:_→*_:=⟨⟨λz↦((∏σ:_→+*ℂ,σ z⁻¹.1.det)^m•weylRep κ.1 κ.2
+    (θ z∘Φ)).toLinAlgEquiv',by simp⟩,by simp[smul_smul,mul_pow,Pi.mul_comp]⟩
+  have V y(h:y.1.charpoly.Separable):
+      (ξ y⁻¹).trace ℂ _=∏σ,Áᾡ (y.1.charpoly.map σ).roots (q σ)
+  let r σ:Fin a↪_:=À𝕠 σ y.1.charpoly
+  have ἆ:=Å𝕥 h
+  let x σ:_↪ℂ:=⟨λi↦ite (p σ) (r σ i.rev)⁻¹ (r (star σ) i),λ_↦by grind⟩
+  erw[←mul_left_inj' (prod_ne_zero_iff.2 λv _↦Ë𝕳.2 (x (Φ v)).2),
+    trace_toLin'_eq,trace_smul,smul_mul_assoc,Ï𝕩 _ _ (by simp_all[θ,x,r,
+       apply_ite,-coe_units_inv,-IsRoot.def,←mem_spectrum_iff_isRoot_charpoly])]
+  simp[RingHom.map_det,(y.1.map _).det_eq_prod_roots_charpoly,charpoly_map,
+    prod_embeddings_eq_prod_pairs,←Finset.prod_pow,←prod_mul_distrib]
+  congr with v
+  have(w:Fin a→ℤ):=by
+    simpa[←add_sub_assoc,submatrix]using(det_submatrix_equiv_self (revPerm (n:=a)) _).trans
+      (Ê𝓪 (ἆ (Φ v)) (1-a) (a-1-w ·.rev))
+  have S:=(λσ↦È𝒾 (l σ) (r σ)) (ite (p (Φ v)) id star (Φ v))
+  split at S<;>simp[k,u,r,Ã𝓣,x, *,←zpow_natCast,mul_zpow,q,
+    vandermonde,Ê𝓪 (ἆ _),-_root_.inv_zpow',_root_.inv_zpow]at S⊢<;>grind
+  refine⟨ξ,a*Ă E*m,∑σ,(q σ).totalDegree,(if· =ἀ then _ else-_),
+    ite_eq_left rfl,λy↦LinearMap.ext λ_↦(Ás ..).trans ?_,
+      λx↦by
+    simp+contextual[-prod_mul_distrib,-pow_ite,ξ,weylRep,λv↦(by split<;>simp[θ, *,
+      smul_one_eq_diagonal,←map_inv]:(θ (.scalar _ (star (x.map i))) v).1=star ἀ x^ite (p
+      v) 1 (-1:ℤ)•1),prod_embeddings_eq_prod_pairs,mul_comm (starRingEnd ℂ _^(a:ℤ)),ἁ,
+      Æᾋ,Units.smul_def,smul_smul,←zpow_natCast,←_root_.zpow_mul,←Ἃ,
+      ←Ä𝓣,mul_zpow,←zpow_add₀,-_root_.zpow_neg,mul_assoc]
+    ring,λσ↦É7.2∘?_⟩
+  simp[-prod_mul_distrib,ξ,prod_embeddings_eq_prod_pairs,
+    λv↦by simpa[mul_comm]using congr(Φ v (det $(y.2)))]
+  rcongr;simp[θ,Åŕ,ὼ,transposeGL,@starRingEnd_apply E,apply_ite,
+    Matrix.ite_apply,←map_inv,inv_eq_left_inv y.2]
+  rintro rfl n o;let j:=ite (σ=Φ (.mk σ)) id rev ⟨n,Finset.mem_range.1 o⟩
+  let d:=m*(a-1+a*(Ă E-1))+l σ j
+  rw[show _+_=
+    ↑d by simp[d,ἃ,k,u,Àο,Fintype.card_pos];clear*-o;grind]
+  clear_value ξ;clear*-ἇ V Ἂ d
+  use by simp,@λΨ 𝔑 _ ἄ _ _ φ θ h Ἅ ἅ ἁ Ἁ _ s c e H↦?_
+  have A L:=List.prod_hom_rel L (f:=Âğ) (g:=↿θ) (r:=λx t↦
+    ↑x∈spanOn ℂ (Áⅉ E (Fin a)⊓(Àῲ ἄ).ker).carrier∧
+    (rightRegular ℂ ..).asAlgebraHom x.1 φ=t•φ) ⟨Ň ⟨1,by bound⟩,by simp⟩
+    λp _ _ h↦⟨spanOn.mul Í𝖔 h.1 λ_⟨U,Q⟩↦Q▸λ_↦Subgroup.mul_mem _
+    ⟨(ÃĢ ..).1,by clear*-ἁ;simp[ÁĦ,Àῲ];erw
+    [ÇÂ,Äᾦ]<;>simp<;>grind only[IsSafe,
+    below_star,star_star,ἁ.places]⟩,by simp[Âğ, *,smul_smul,mul_comm];rfl⟩
+  obtain⟨b,Ἀ⟩:=
+    And.elim (Ïϲ Ἁ.2 ἁ (c:=∑L∈s,c L•(L.map Âğ).prod)) (by
+    simp[*,sum_mem,smul_mem,smul_smul,←sum_smul,-SubmonoidClass.coe_list_prod])
+  have T:=Íŝ ξ ἅ;cases T 1 1
+  refine((Äá.rep 𝔑 ξ _).isNilpotent_iff_charpoly.2
+    ((Æ𝔡 _ ∅ (·) ?_).trans
+    (by simp;exact charpoly_zero))).elim λ_ k↦(Ἀ _).1 congr($((ᾷ ..).trans k) ⟨_,Ἁ⟩)
+  rintro⟨⟩<;>simp[↓toMatrix_pow,←trace_eq_matrix_trace,←map_pow,-map_mul]
+  cases(Ἀ ‹_›).2;rw[Áℊ,←mul_assoc]at*;choose K L using H _ ‹_›
+  let w P(k:Fin a):=
+    ((Lagrange.basis Finset.univ (À𝕠 σ P) k).comp (X*C (À𝕠 σ P k))*∏s,
+    Áᾡ (ÅŶ P (À𝕠 σ P k) s) (q s)).lcoeff ℂ d/#{i|l σ j=l σ i}
+  rw[(T _ w).2.2 ‹_› λy _↦?_,←Îᾳ ἅ (by simpa) ‹_›
+    ἁ.isCuspidalType ‹_› _ (by simp[Prop.forall_iff,T,K 1])]
+  simp_rw[Éὗ _ (K 1),←(K 1).toFinset.sum_coe_sort,w,←h,mul_div,
+    ←sum_div,div_eq_zero_iff]at*
+  exact .inl (Îℿ (by simp[sum_eq_add_sum_subtype_ne _ ·,add_assoc])
+    ÏÐ (by simp[ÅŶ,IsAlgClosed.card_roots_eq_natDegree])
+    (dotProductBilin ℂ ℂ _∘ₗ(lcoeff ..).compLeft _∘ₗmulLeft ..) L)
+  rw[←sum_div,←map_sum,(?_:Finset.univ.sum _=C ((ξ y⁻¹).trace ℂ _)*
+    ∑i,X^(d-l σ j+l σ i))]<;>simp[d]
+  have:=Îῦ (l σ) (À𝕠 σ y.1.charpoly);subst h
+  simp[*,p,Ã𝓣,↓@prod_embeddings_eq_prod_pairs _ _ _ _
+    Ψ.toPlaceEmbedding,prod_eq_mul_prod_subtype_ne _ v₀,q,
+    ÅŶ,↓Év,@Subtype.prop _ (· ≠_),←Íι,-ite_mul,pow_add,
+    (RingHom.injective _).eq_iff,comp_eq_aeval,mul_pow,←mul_assoc,←mul_sum,
+    ←sum_mul,prod_ite,filter_ne',Êa]at this⊢;rw[this];ring end open NumberField InfinitePlace FractionalIdeal Algebra Ideal Nat AddSubgroup QuadField Quotient attribute[local simp]Àό map_ofNat RingOfIntegers.ext_iff mul_sub AddChar.map_sub_eq_div lemma Ïῡ{V G}[AddCommGroup V][CommGroup G](e:V→V→G)(l:∀x y z,e (x-y) z=e x z/e y z∧e z (x-y)=e z x/e z y)(h:∀x,e x x=1)S(i:IsChain (e · · =1) S):∃Λ:AddSubgroup V,S⊆Λ∧∀x,x∈Λ↔∀y∈Λ,e x y=1:=i.exists_maxChain.rec λM⟨ἀ,k⟩↦have H x:x∈M↔∀y∈M,e x y=1:=⟨λἁ y↦by grind[ἀ.1 ἁ,h (x-y),div_eq_one],λH↦ἀ.2 (ἀ.1.insert (by tauto)) (by simp)▸by simp⟩;⟨.ofSub M (ἀ.nonempty_iff.1 ⟨0⟩) (by grind[=_ sub_eq_add_neg,div_self']),k,H⟩lemma Ïi n{d E}[Field E][NumberField E][IsCMField E][À𝓔 d E][NeZero n][õ E]σ(B:Finset (Â E)):∃Ψ:Ὕ E,(Ψ.Φ v₀=σ∧∀v≠v₀,(Φ v).comp (algebraMap (QuadField d) E)≠(Ψ.Φ v₀).comp (algebraMap ..))∧∃N:ℕ+,(∀w∈B,↑N∉w.1)∧∀𝔑≠0,↑N∣𝔑→∃D:ὑ E,D.rank=n∧D.𝔑=𝔑∧D.β=algebraMap _ _ (c₀ d)∧∀w,IsSafe 𝔑 w→D.ÂĖ w.1:=have P c:∀ᶠr in .atTop,Ê𝕤 E r c:=open Filter Fin Finset in let b:=Module.finBasis ℤ _;let v:=append ![c] b;(b.equivFun.symm.surjective (univ.sum (1-star v*v))).elim λn h↦map_add_atTop_eq_nat (_+3)▸mem_map.2 (univ_mem' λ_↦⟨append 1 (append v (@append _ (∑i,((n*n) i).natAbs).succ _ (⇑b+n•1) 0)),À6 (b.span_eq▸Áŀ λ_⟨i,e⟩↦⟨natAdd _ (castAdd _ (natAdd _ i)),by simp[v,e]⟩),by erw[Êⅅ];have:=congr(star $h);simp[v,sum_univ_add,mul_add,add_mul,mul_comm]at*;grind⟩);let i:=algebraMap (QuadField d) E;.imp (λc Ἀ↦⟨Ἀ,by let β:=algebraMap _ (𝓞 E) (c₀ d);obtain⟨ἓ:β=i (c₀ d),r,Ἅ⟩:=rfl,((P 1).and (P β)).exists_forall_of_atTop;let s:=(r+B.sup Â.q+2)!;(obtain⟨_:_≤ s,ἅ:star β=1-β⟩:=self_le_factorial _,by simp[*,←Àᾟ];ring);(obtain⟨ξ,c,ἐ,ἑ,ἒ,m,Ἄ,e⟩:∃ξ c,star ξ=-ξ∧(∀v,0<(Φ v ξ).im)∧(∀u∈Ä E,ϔ E (u*(ξ:E))=1)∧∃m∈differentIdeal ℤ _,(s*c-1:𝓞 E)=m•ξ:=by let F:=maximalRealSubfield E;obtain⟨⟨C,p,-,_,b,-,-,h⟩,⟨γ,-,i,k,-⟩,μ,e⟩:=Åᾙ (E:=E),‹õ E›.Á𝕤,IsDedekindDomain.exists_add_spanSingleton_mul_eq (@coeIdeal_le_one (𝓞 F) _ _ F _ _ (span {↑s})) (by simp[spanSingleton_eq_zero_iff,s]) (dual_ne_zero ℤ ℚ ÀĊ);(choose c a o Ἁ using by simpa[mem_add,mem_singleton_mul,-Subtype.exists]using one_le.1 e.ge);obtain⟨⟨μ,Ἇ,rfl⟩,y,h,-⟩:=(ÉὉ ..).ge (spanSingleton_le_iff_mem.1 (( le_div_iff_mul_le (by simp)).2 (e▸Âi))),h ((Φ · (a*γ/2/s)-⟨0,C+C⟩),0);let z:𝓞 E:=⟨y,by simpa using!(b h).2⟩;exact⟨a*γ+↑(s*(z-star z)),μ•γ*(z-star z)+c•1,by simp[←Â𝓃,k,Âℊ.1,add_comm],λv↦by simp;linarith![by simpa[field]using(lt_add_of_le_of_pos ((Complex.im_le_norm _).trans (dist_pi_le_iff'.1 (b h).1 v)) p)],Âś.2 λe h↦(Ğ ..).subst (À𝕃.2 (((mem_inv_iff (by simp)).1 (( ÉὉ ..).le ⟨e,h,rfl⟩) _ (by apply_rules[smul_mem_dual_one (hx:=o) ..,Submodule.add_mem,coe_mem_one,one_le_dual_one])).choose_spec.2.subst (ÂῬ _))),γ*_,(ÈᾺ ..).ge (mul_mem_mul (by simp[F]) (Âϧ _ Ἇ)),by linear_combination(norm:=(simp[smul_def];ring!))congr($Ἁ.1-μ•a*$i)⟩);let R:=s.succ;have⟨Λ,ἃ,ἁ⟩:=Ïῡ (ϔ E<|Àό (R^2*ξ) · ·) (by simp) (by simp[←Åό, *,←Matrix.star_dotProduct]) {x:Fin n→_|ὄ (R•x)=0} λx a y b _↦.inl (ἒ (star (R•y)⬝ᵥR•x) (ø (by grind[mul_mem,star_mem_Ô,ÁG,Pi.star_apply]))▸by simp[star_trivial,-nsmul_eq_mul];ring_nf);rw[←Λ.comap_map_eq_self (f:=ὄ.toAddMonoidHom) (@ἃ · <|nsmul_mem · _)]at ἁ;let T:=(ofSub {x|∀y:Fin n→_,ὄ y=0→ϔ E (Àό (R^2*ξ) x y)=1} ⟨0,by simp⟩ (by simp_all[←sub_eq_add_neg])).map ὄ.toAddMonoidHom;(have ἆ:s.Coprime (.card T):=coprime_of_dvd λp h Ἆ H↦by have⟨P,_,e,l⟩:=exists_isMaximal_dvd_of_dvd_absNorm' h (span {(s*c-1)*R^2}) (ϝ (by simp[·]) λc↦h.dvd_of_dvd_pow (H.trans ((Åὠ c).subst (T.card_dvd_of_le (K:=(Submodule.torsionBySet (𝓞 E) ..).toAddSubgroup) (map_le_iff_le_comap.2 λx H↦(Submodule.torsionBySet_span_singleton_eq _).ge (ÁG.2 λi↦by simp_rw[mul_smul,←algebraMap_smul E (_-_),e,smul_assoc];exact Âś.1 (λu h↦by simpa[smul_def,mul_left_comm,mul_assoc]using(H (Pi.single i (star u)) (by grind[star_mem_Ô,Subring.zero_mem,ÁG]))) m Ἄ))))));revert Ἆ l;simp+contextual[R,←Int.ofNat_dvd,←@mem_span_singleton ℤ,←e,←@eq_zero_iff_mem (𝓞 E)]);have ἀ:=(ἆ.of_dvd_left (Âὁ ÃῨ Âi)).odd_of_left;refine(@ÏŁ T (Ê𝓇.1 ἀ.pos).2 ..).exists.elim λi Ἃ↦⟨⟨R^i.succ*.card T,by bound[ἀ.pos]⟩,λw h↦w.2.notMem_of_isCoprime_of_mem ((Coprime.mul_right (by simp[R]) ἆ).of_dvd_left (Âὁ w.À𝕾.le (by grind[Finset.le_sup]))).cast w.1.absNorm_mem,λ𝔑 ἂ ἄ↦⟨⟨β,𝔑,_,n,_,i,T,Λ.map _,ἅ,by omega,ἂ,⟨Ἃ,λ_ l t h↦Ë𝓥 _ _ ((Ã𝖙 (ÀR _ l.step) _).natCast.trans ἄ) (by simpa[-cast_mul,cast_smul_eq_nsmul,mul_nsmul]using(nsmul_relIndex_mem ⊥ h))⟩,ἀ,SetLike.ext_iff.1 (comap_map_eq_self (by exactλx a z b↦(ἁ x).1 (ker_le_comap _ _ a) z (by simp[b]))),ἁ,Quot.ind (⟨·,ἃ ·,rfl⟩),Ἅ _ (by omega),⟨0⟩,λv↦by simpa[sq,ἑ,self_eq_neg]using congr((Φ v $ἐ).re),λv h↦by simpa[*]using congr(star ($((Æᾡ.1 (by subsingleton)).resolve_left (Ἀ.2 v h)) (sqrtNegD d))),by simp[*,←Àᾟ,neg_eq_self,Subtype.ext_iff,NeZero.ne]⟩,rfl,rfl,rfl,λw⟨k@⟨b,hb,t⟩,ἇ,Ἂ⟩↦?_⟩⟩;obtain⟨⟨v,e,n,_⟩,-,q,H⟩:=k.Ì𝕩 w w,k.Å𝓫;refine⟨by simpa[←eq_zero_iff_mem]using ἇ∘w.1.mem_of_dvd ἄ,_,b,q,by simpa using H (w.ā _),by simpa using! hb,by simpa[*]using t.map (algebraMap _ (𝓞 E)),(coprime_of_no_prime_ge λP c l o↦?_).sup_eq,v,ŉ v.ext n,by simpa[←e]using! And.intro (H (w.ā _)) hb⟩;simp[o.mul_le,span_insert]at c l;exact l.elim (ἇ<|w.isMaximal.eq_of_le o.1 · ▸c) λ⟨_,h⟩↦Ἂ ⟨P,o,(ἂ<|·.le c)⟩ (((H _).2 (by simpa)).resolve_left (Åᾳ t hb<|· ▸by simpa[ἅ]using! h)) c⟩) (by use{v₀:=mk σ,mk_Φ:=?_,Φ v:=(ite (v.embedding.comp i=σ.comp i↔v≠mk σ) star id v.embedding)}<;>dsimp+instances<;>grind[mk_embedding,mk_eq_iff,ComplexEmbedding.conjugate_comp])

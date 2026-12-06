@@ -28,6 +28,18 @@ from that, only whitespace, `;` separators, parentheses, `{ }` blocks (some in p
 changed; no statement, definition, name or proof step was added or removed. Each modified file says
 so in its first line. src/Statements.lean is unchanged.
 
+Modifications, December 2026 (user8485720): starting again from the compact edition, with comments
+removed, 9,704 names of its declarations and namespaces were shortened to one or two letters;
+1,585 theorems of Mathlib and Lean are used through short aliases declared in the entry (`alias`);
+local variable names were shortened; the 792 files under src/Lib and src/New were merged into the
+270 files at the top of src/; the layout was redone as in November; and where the new names or the
+merged files changed how Lean elaborates a proof (for example the order in which `simp` tries
+lemmas, which depends on names, instance search, or section variables), that proof was adjusted.
+maps/names.tsv lists each new name with the name it replaces, and maps/modules.tsv the file that
+now holds each original file; the file named above as src/Lib/General/LinearAlgebra/Base.lean is
+now part of src/b.lean. Each modified file says so in its first line. src/Statements.lean, and the
+names and statements of the five theorems in src/Main.lean, are unchanged.
+
 The scripts under tools/ are new. tools/leaderboard_count.py is adapted from scripts/count_lines.py,
 and the patterns in tools/ci_text_checks.py are taken from scripts/flags.py, of that challenge
 (Copyright 2026 the Open Challenge List contributors, Apache License, Version 2.0).

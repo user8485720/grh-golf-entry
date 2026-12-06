@@ -158,6 +158,13 @@ def main() -> int:
         master_raw = fh.read().replace(ref_lib + "/", lib + "/")
     master = json.loads(master_raw)
     assert master.get("name") == "Main" and master.get("isModule") is False, "unexpected reference setup"
+    # The tree's own modules at their paths under OUT: a merged or renamed tree has module names the
+    # reference build never had. External packages stay as Lake listed them.
+    arts = master["importArts"]
+    for k in [k for k, v in arts.items() if any(p.startswith(lib + "/") for grp in v for p in grp)]:
+        del arts[k]
+    for m in mods:
+        arts[m] = [[olean(m)]]
     note_opts = json.dumps(master.get("options"))
 
     def write_setup(m: str) -> str:

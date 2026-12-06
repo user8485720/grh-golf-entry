@@ -1,8 +1,8 @@
-# Renaming: work in progress
+# Renaming: the first version
 
-Not part of the entry. `src/` here is still the layout-only version (49,372 lines, the record of
-30 November). This note and the scripts below are the next step, paused on 4 December 2026 before
-a full-tree run.
+This note describes the first version of the renamer and what its dry runs found, on
+4 December 2026. The names in `src/` were made afterwards by a later version, which started from
+these scripts and is not included here; `maps/names.tsv` lists the names it gave.
 
 ## The idea
 
@@ -24,8 +24,8 @@ On the first 100 modules of `src/` in build order, renamed and built on their ow
 | Also namespaces, structures and classes (`--parents`) | about 4,108 |
 | Also short aliases for Mathlib theorems (`--aliases`, outside simp-family lists) | 4,095 |
 
-So about 16% fewer lines, which over the whole entry would be roughly 41,500. The full tree has not
-been renamed and built yet.
+So about 16% fewer lines, which over the whole entry would have been roughly 41,500. The later
+version also shortened local names and merged the files, and the whole entry came to 36,970.
 
 ## What broke in the dry-run builds, and the rule that now avoids it
 
